@@ -1,6 +1,6 @@
-name: Credits, license or removal · 署名、许可或下架
+name: ⚖️ Credits, license or removal · 署名、许可或下架
 description: Request a correction or removal from the catalog. 申请更正署名、许可或从目录下架。
-title: "[Rights] "
+title: "⚖️ [Rights] "
 body:
   - type: markdown
     attributes:

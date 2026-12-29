@@ -1,6 +1,6 @@
-name: Pet problem · 宠物问题
+name: 🐾 Pet problem · 宠物问题
 description: Report a problem with a specific pet or release. 反馈某只宠物或某个版本的问题。
-title: "[Pet] "
+title: "🐾 [Pet] "
 body:
   - type: input
     id: pet

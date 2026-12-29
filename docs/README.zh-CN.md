@@ -36,4 +36,4 @@ open ../neko-cursor-studio/assets/web/index.html
 
 工具在保存前会校验整包 SHA-256、元数据、封面和所有动作帧。制作或更新自己的角色请看[投稿指南](contributing.md)。
 
-[目录代码 · MIT](../LICENSE) · [Studio 校验器](../vendor/README.md) · [素材署名](../vendor/studio/assets/template/THIRD_PARTY_NOTICES.md)。每只宠物按各自的许可分发。
+[目录代码 · MIT](../LICENSE) · [Studio 校验器](../vendor/README.md) · [安全反馈](SECURITY.md) · [素材署名](../vendor/studio/assets/template/THIRD_PARTY_NOTICES.md)。每只宠物按各自的许可分发。
