@@ -36,4 +36,4 @@ Each ID maps to one JSON recipe in `Formula/` and a small PNG in `Previews/`. Co
 
 The catalog checks SHA-256, metadata, the cover and all frames before saving a pack. [Submit a pet or update an existing recipe](docs/contributing.md).
 
-[Catalog code · MIT](LICENSE) · [Studio validator](vendor/README.md) · [Art credits](vendor/studio/assets/template/THIRD_PARTY_NOTICES.md). Each pet has its own license.
+[Catalog code · MIT](LICENSE) · [Studio validator](vendor/README.md) · [Security policy](docs/SECURITY.md) · [Art credits](vendor/studio/assets/template/THIRD_PARTY_NOTICES.md). Each pet has its own license.

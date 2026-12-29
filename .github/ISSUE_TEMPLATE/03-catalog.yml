@@ -1,6 +1,6 @@
-name: Catalog tools and docs · 目录工具与文档
+name: 🗂️ Catalog tools and docs · 目录工具与文档
 description: Report a problem or suggest an improvement to the Pets repository. 反馈投稿流程、校验工具或文档问题与建议。
-title: "[Catalog] "
+title: "🗂️ [Catalog] "
 body:
   - type: dropdown
     id: area
