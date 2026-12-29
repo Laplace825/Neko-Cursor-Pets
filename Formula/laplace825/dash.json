@@ -1,0 +1,29 @@
+{
+  "author": "Laplace825",
+  "bytes": 17745295,
+  "formatVersion": 1,
+  "frames": 692,
+  "id": "laplace825/dash",
+  "license": "MIT",
+  "minStudioVersion": "0.5.2",
+  "name": "Dash",
+  "previewSha256": "a54f076b7fc3bd9786a17f82253e6c6acfb59ab5c92b58cf52c6d9f61d31db0c",
+  "sha256": "48b68567f7b011afcaabce5484456f7a4288c5c7640b257a78c7ca4c019ec740",
+  "species": "cat",
+  "studio": {
+    "options": {
+      "drag": "push",
+      "personality": "lively",
+      "prop": "tennis"
+    },
+    "sample": "maine",
+    "version": "0.6.0"
+  },
+  "tags": [
+    "silver",
+    "maine-coon",
+    "lively",
+    "tennis"
+  ],
+  "version": "1.0.0"
+}

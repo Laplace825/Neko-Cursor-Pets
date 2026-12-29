@@ -1,0 +1,30 @@
+{
+  "author": "Laplace825",
+  "bytes": 15256264,
+  "formatVersion": 1,
+  "frames": 692,
+  "id": "laplace825/mochi",
+  "license": "MIT",
+  "minStudioVersion": "0.5.2",
+  "name": "Mochi",
+  "previewSha256": "363f5ac52137b7d6c5e896bbffc0efeb36a97e7946fcf1d0b0c45e780a1371c6",
+  "sha256": "50e1164b3933d930b4f840a77f64c1e8578ab9add2aadf46237ddc8b70398758",
+  "species": "cat",
+  "studio": {
+    "options": {
+      "drag": "follow",
+      "furColor": "#9987CF",
+      "personality": "shy",
+      "prop": "none"
+    },
+    "sample": "ragdoll",
+    "version": "0.6.0"
+  },
+  "tags": [
+    "lilac",
+    "ragdoll",
+    "shy",
+    "follow"
+  ],
+  "version": "1.0.0"
+}

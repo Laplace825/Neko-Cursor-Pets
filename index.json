@@ -2,6 +2,67 @@
   "pets": [
     {
       "author": "Laplace825",
+      "bytes": 17745295,
+      "formatVersion": 1,
+      "frames": 692,
+      "id": "laplace825/dash",
+      "license": "MIT",
+      "minStudioVersion": "0.5.2",
+      "name": "Dash",
+      "preview": "Previews/laplace825/dash.png",
+      "previewSha256": "a54f076b7fc3bd9786a17f82253e6c6acfb59ab5c92b58cf52c6d9f61d31db0c",
+      "sha256": "48b68567f7b011afcaabce5484456f7a4288c5c7640b257a78c7ca4c019ec740",
+      "species": "cat",
+      "studio": {
+        "options": {
+          "drag": "push",
+          "personality": "lively",
+          "prop": "tennis"
+        },
+        "sample": "maine",
+        "version": "0.6.0"
+      },
+      "tags": [
+        "silver",
+        "maine-coon",
+        "lively",
+        "tennis"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "author": "Laplace825",
+      "bytes": 15256264,
+      "formatVersion": 1,
+      "frames": 692,
+      "id": "laplace825/mochi",
+      "license": "MIT",
+      "minStudioVersion": "0.5.2",
+      "name": "Mochi",
+      "preview": "Previews/laplace825/mochi.png",
+      "previewSha256": "363f5ac52137b7d6c5e896bbffc0efeb36a97e7946fcf1d0b0c45e780a1371c6",
+      "sha256": "50e1164b3933d930b4f840a77f64c1e8578ab9add2aadf46237ddc8b70398758",
+      "species": "cat",
+      "studio": {
+        "options": {
+          "drag": "follow",
+          "furColor": "#9987CF",
+          "personality": "shy",
+          "prop": "none"
+        },
+        "sample": "ragdoll",
+        "version": "0.6.0"
+      },
+      "tags": [
+        "lilac",
+        "ragdoll",
+        "shy",
+        "follow"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "author": "Laplace825",
       "bytes": 11637037,
       "formatVersion": 1,
       "frames": 692,
@@ -29,6 +90,37 @@
         "tabby",
         "lazy",
         "yarn"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "author": "Laplace825",
+      "bytes": 13163376,
+      "formatVersion": 1,
+      "frames": 716,
+      "id": "laplace825/sakura",
+      "license": "MIT",
+      "minStudioVersion": "0.5.2",
+      "name": "Sakura",
+      "preview": "Previews/laplace825/sakura.png",
+      "previewSha256": "0405a4175f8a521ead554cc28fc2686385b9177c1b45a2b0ec33d3417c68397a",
+      "sha256": "76189f41fb8bd9cd4bc0ec69afe9162c0be5c482261fd1ef9d15126187160656",
+      "species": "cat",
+      "studio": {
+        "options": {
+          "drag": "carry",
+          "furColor": "#F87B95",
+          "personality": "clingy",
+          "prop": "fish"
+        },
+        "sample": "calico",
+        "version": "0.6.0"
+      },
+      "tags": [
+        "pink",
+        "calico",
+        "clingy",
+        "fish"
       ],
       "version": "1.0.0"
     }
