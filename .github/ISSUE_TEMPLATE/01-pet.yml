@@ -1,0 +1,40 @@
+name: Pet problem · 宠物问题
+description: Report a problem with a specific pet or release. 反馈某只宠物或某个版本的问题。
+title: "[Pet] "
+body:
+  - type: input
+    id: pet
+    attributes:
+      label: Pet ID or link · 宠物 ID 或链接
+      placeholder: yourname/bean
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pet version or release URL · 角色包版本或发布页
+      placeholder: 1.0.0
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong? · 问题类型
+      options:
+        - Missing release or broken download · 发布页或下载链接失效
+        - Checksum or verification failure · 哈希不符或校验失败
+        - Incorrect details or cover · 信息或封面有误
+        - Appearance, animation or compatibility · 外观、动作或兼容性异常
+        - Other · 其他
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps, expected result and actual result · 复现步骤、预期和实际结果
+      description: Mention how you got the pet and your Studio version if known. 请说明获取途径，如画廊试养、直接下载或命令行，并尽量注明 Studio 版本。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, links or error messages · 截图、链接或报错
+      description: Remove tokens, private links and personal information. 请先移除令牌、私密链接和个人信息。
