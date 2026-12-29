@@ -1,0 +1,30 @@
+{
+  "author": "Laplace825",
+  "bytes": 13163376,
+  "formatVersion": 1,
+  "frames": 716,
+  "id": "laplace825/sakura",
+  "license": "MIT",
+  "minStudioVersion": "0.5.2",
+  "name": "Sakura",
+  "previewSha256": "0405a4175f8a521ead554cc28fc2686385b9177c1b45a2b0ec33d3417c68397a",
+  "sha256": "76189f41fb8bd9cd4bc0ec69afe9162c0be5c482261fd1ef9d15126187160656",
+  "species": "cat",
+  "studio": {
+    "options": {
+      "drag": "carry",
+      "furColor": "#F87B95",
+      "personality": "clingy",
+      "prop": "fish"
+    },
+    "sample": "calico",
+    "version": "0.6.0"
+  },
+  "tags": [
+    "pink",
+    "calico",
+    "clingy",
+    "fish"
+  ],
+  "version": "1.0.0"
+}
