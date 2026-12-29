@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Submit or update a pet · 投稿或更新宠物
+    url: https://github.com/Laplace825/Neko-Cursor-Pets/blob/main/docs/contributing.md
+    about: Publish a .neko release and open a catalog PR. 按指南发布角色包并提交配方、封面和索引。
+  - name: Neko Cursor Studio · 应用与工具反馈
+    url: https://github.com/Laplace825/Neko-Cursor-Studio/issues/new/choose
+    about: Mac app, preview, Gallery cache or Skill issues. 反馈应用、网页预览、画廊缓存或 Skill 问题。

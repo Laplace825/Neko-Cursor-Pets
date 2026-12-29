@@ -1,0 +1,28 @@
+name: Catalog tools and docs · 目录工具与文档
+description: Report a problem or suggest an improvement to the Pets repository. 反馈投稿流程、校验工具或文档问题与建议。
+title: "[Catalog] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area · 涉及范围
+      options:
+        - Submission or update · 投稿或更新
+        - Formula, index or validator · 配方、索引或校验器
+        - GitHub Actions · 自动检查
+        - Documentation · 文档
+        - Other · 其他
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Problem or suggestion · 问题或建议
+      description: Describe your goal, what happened and what would help. 请说明想完成的操作、实际情况和期望的改进。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Steps, commands or relevant links · 步骤、命令或相关链接
+      description: Include Python version and redacted errors for CLI issues, or a link to a PR, CI run or guide. 可附 Python 版本、脱敏后的报错、PR、检查记录或文档链接。

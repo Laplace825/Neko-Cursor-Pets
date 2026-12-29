@@ -1,0 +1,39 @@
+name: Credits, license or removal · 署名、许可或下架
+description: Request a correction or removal from the catalog. 申请更正署名、许可或从目录下架。
+title: "[Rights] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only information suitable for publication. Keep identity documents, private agreements and contact details out of this issue.
+        只填写可公开的信息。请勿上传身份证件、私人授权文件或联系方式。
+  - type: input
+    id: pet
+    attributes:
+      label: Pet ID or catalog link · 宠物 ID 或目录链接
+      placeholder: yourname/bean
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: Requested action · 希望如何处理？
+      options:
+        - Correct credits · 更正署名
+        - Review the license or source · 核查许可或来源
+        - Remove the listing · 从目录下架
+        - Other · 其他
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Affected work and requested change · 涉及的作品与处理要求
+      description: Identify the asset or version and explain the problem. 请说明涉及的素材或版本、问题原因和希望的修改。
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Public references · 公开参考链接
+      description: Links to the original work, attribution or license can help. 可附原作、署名或许可的公开链接。
