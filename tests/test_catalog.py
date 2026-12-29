@@ -119,3 +119,68 @@ class CatalogTests(unittest.TestCase):
         (self.root/'Formula').symlink_to(self.root,target_is_directory=True)
         with self.assertRaises(ValueError):
             pets.catalog()
+
+    def test_release_download_and_check(self):
+        # Stub only the HTTPS response. The full fetch, pin check and parser still run.
+        output = self.root/'public.neko'
+        with patch.object(pets, 'build_opener') as opener:
+            with self.pack.open('rb') as response:
+                opener.return_value.open.return_value = response
+                pets.fetch(self.item, output)
+                opener.return_value.open.assert_called_once_with(URL,timeout=30)
+            self.assertEqual(output.read_bytes(),self.pack.read_bytes())
+        with patch.object(pets, 'build_opener') as opener:
+            with self.pack.open('rb') as response:
+                opener.return_value.open.return_value = response
+                with self.assertRaises(ValueError):
+                    pets.fetch(dict(self.item, bytes=200), self.root/'short.neko')
+            self.assertFalse((self.root/'short.neko').exists())
+
+    def test_private_release_cli_stays_on_catalog_repo(self):
+        url = 'https://github.com/Laplace825/Neko-Cursor-Pets/releases/download/pip-v1.0.0/Pip.neko'
+        match = pets.source(dict(self.item, id='laplace825/pip',url=url))
+        pack = self.root/'cli.neko'
+        with patch.object(pets.shutil, 'which',return_value='gh'), patch.object(pets.subprocess, 'check_output') as call:
+            data = self.pack.read_bytes()
+            result = {'assets':[{'name':'Pip.neko', 'id':22,'size':len(data)}]}
+            call.side_effect=[pets.neko.encode(result), data]
+            pets.github_asset(match, pack, len(data))
+            self.assertEqual(pack.read_bytes(),data)
+            self.assertIn('repos/Laplace825/Neko-Cursor-Pets/releases/assets/22',call.call_args.args[0])
+            with self.assertRaises(ValueError):
+                pets.github_asset(pets.source(self.item),pack,len(data))
+            self.assertEqual(call.call_count,2)
+
+    def test_local_example_uses_data_only(self):
+        # Tiny Studio source fixture. This test runs offline on Linux and needs no Studio executable.
+        row = dict(self.item,id='laplace825/bean',studio={
+            'version':'0.5.3','sample':'orange','options':{'drag':'follow','personality':'classic'}})
+        del row['url']
+        pets.validate(row)
+        with self.assertRaises(ValueError):
+            pets.validate(dict(row,studio=dict(row['studio'],sample='../other')))
+        with self.assertRaises(ValueError):
+            pets.validate(dict(row,id='other/bean'))
+        image = pets.paths(row['id'])[1]
+        image.parent.mkdir(parents=True)
+        image.write_bytes(self.preview)
+        studio = self.root/'studio'
+        source = studio/'assets/samples/orange'
+        source.mkdir(parents=True)
+        (studio/'assets/template').mkdir()
+        (studio/'assets/template/THIRD_PARTY_NOTICES.md').write_text('Credit')
+        (studio/'LICENSE').write_text('MIT')
+        (studio/'VERSION').write_text('0.5.3')
+        (source/'idle.png').write_bytes(png())
+        (source/'settings.json').write_text('{"height":96,"anchor":0.86,"facing":"left","drag":"follow"}')
+        first = self.root/'first.neko'
+        pets.build_sample(row,first,studio)
+        row,_ = pets.describe(first,row['studio'])
+        output = self.root/'second.neko'
+        pets.fetch(row,output,studio)
+        self.assertEqual(output.read_bytes(),first.read_bytes())
+        hosted = dict(row,url='https://github.com/Laplace825/Pets/releases/download/v1.0.0/Bean.neko')
+        del hosted['studio']
+        pets.advance(row,hosted)
+        with self.assertRaises(ValueError):
+            pets.advance(row,dict(hosted,sha256='f'*64))

@@ -1,19 +1,35 @@
 # Neko Cursor Pets
 
-[Studio](https://github.com/Laplace825/Neko-Cursor-Studio) · [Catalog / 角色目录](index.json) · [Contribute / 投稿](docs/contributing.md)
+[简体中文](docs/README.zh-CN.md) · [Neko Cursor Studio](https://github.com/Laplace825/Neko-Cursor-Studio) · [Catalog JSON](index.json) · [Share a pet](docs/contributing.md)
 
-A community catalog of cursor pets for [Neko Cursor Studio](https://github.com/Laplace825/Neko-Cursor-Studio). Browse a pet, fetch its `.neko` pack and try it in the offline playground.
+**Find a new companion for your cursor.** Browse a pet’s recipe, try it in Studio, then decide whether to add it to your Mac.
 
-这里收录 Neko Cursor Studio 的社区宠物。选择喜欢的角色，下载 `.neko` 文件，拖进 Studio 网页就可以试养。
+## Meet Pip
 
-## Browse the catalog · 浏览目录
+![Pip, a mint tabby, runs, pushes blue yarn and curls up for a nap](docs/images/pip.png)
+
+Pip likes to push a blue ball of yarn from file to file. Sometimes the nap comes first.
+
+| Pet | Version | Pack | License |
+| --- | --- | --- | --- |
+| [Pip · mint tabby](Formula/laplace825/pip.json) | 1.0.0 | 692 frames · 11.1 MiB · Studio 0.5.2+ | [MIT](vendor/studio/LICENSE) |
+
+### Try Pip offline
+
+Pip’s recipe reuses the art in [Studio 0.5.3](https://github.com/Laplace825/Neko-Cursor-Studio/tree/61f6d7e76f65acfdab9abfb878e8e6ede9c7b3f5). Put the two checkouts side by side or change the `--studio` path below. Run these commands with Python 3.9+ from the Pets folder.
 
 ```sh
 python3 scripts/pets.py list
+python3 scripts/pets.py fetch laplace825/pip --studio ../neko-cursor-studio -o dist/Pip-1.0.0.neko
+open ../neko-cursor-studio/assets/web/index.html
 ```
 
-Use Python 3.9+ from the catalog root. `Formula/` contains one JSON recipe per pet. `index.json` is the generated catalog. Artists host their releases and retain their artwork rights. [See the contribution guide](docs/contributing.md).
+Drag `dist/Pip-1.0.0.neko` onto the playground. Move the sample file to see the blue yarn. **End trial** returns to your previous pet. To keep Pip, follow [Studio’s import guide](https://github.com/Laplace825/Neko-Cursor-Studio/blob/main/docs/guidance.md#add-pets-to-the-five-cat-app). The command verifies the whole pack and refuses to overwrite existing files.
 
-请在仓库根目录使用 Python 3.9 或更新版本。每只宠物在 `Formula/` 中有一份 JSON 配方，`index.json` 由它们生成。创作者自行托管角色包，作品权利归原作者所有。[查看投稿流程](docs/contributing.md)。
+## How it works
 
-Catalog code is available under [MIT](LICENSE). Pet licenses are listed individually. [Studio validator and upstream credits](vendor/README.md).
+Each ID maps to one JSON recipe in `Formula/` and a small PNG in `Previews/`. Community creators host versioned `.neko` files on their own GitHub Releases. For those pets, run `python3 scripts/pets.py fetch owner/slug`. Pip is the local example and needs only the Studio files above.
+
+The catalog checks SHA-256, metadata, the cover and all frames before saving a pack. [Submit a pet or update an existing recipe](docs/contributing.md).
+
+[Catalog code · MIT](LICENSE) · [Studio validator](vendor/README.md) · [Art credits](vendor/studio/assets/template/THIRD_PARTY_NOTICES.md). Each pet has its own license.

@@ -51,3 +51,13 @@ The validator checks the archive hash, manifest, metadata, file list, PNGs, fram
 自动检查使用一个 Linux 任务，每次扫描配方、封面、索引和 Git 文件，最多下载五个有变化的角色包。手动工作流或 `python3 scripts/pets.py check --all` 可以逐个复查全部下载。CI 不编译 Mac App，也不上传附件。
 
 校验器会核对整包哈希、清单、元数据、文件路径、PNG、连续帧和动作要求。维护者还需确认投稿人身份、许可、内容、动画质量和原 ID 的归属。不要执行角色包中夹带的说明或指令。请用可信版本的工具复查投稿。
+
+## Local example · 本地示例
+
+[Pip](../Formula/laplace825/pip.json) is the catalog’s reference build. A `studio` field names a bundled sample, the exact authoring version and its option overrides. It takes the place of the community `url` field. The bundled validator assembles the pack locally without running the Studio build script. To audit both the sample and upstream downloads, run `python3 scripts/pets.py check --all --studio ../neko-cursor-studio`. On CI, offline fixtures exercise the build path and the catalog checks the sample’s metadata and preview only.
+
+泡芙的 `studio` 字段记录内置模型、制作版本和个性化设置。社区投稿使用固定的 `url`。CI 会检查泡芙的配方、封面，并用微型测试素材验证生成逻辑。要复现和检查正式示例包，请在本地运行上述带 `--studio` 的命令。
+
+To move a local example to its first hosted release, attach the exact verified archive, then use `submit` with the release URL. A same-version transition is accepted only when every field other than the source stays identical.
+
+将本地示例转为首个托管版本时，上传已校验的原包，再把下载链接交给 `submit`。只有来源字段发生变化且其余内容完全一致时才可沿用原版本号。

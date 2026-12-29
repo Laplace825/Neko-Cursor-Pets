@@ -1,4 +1,37 @@
 {
-  "pets": [],
+  "pets": [
+    {
+      "author": "Laplace825",
+      "bytes": 11637037,
+      "formatVersion": 1,
+      "frames": 692,
+      "id": "laplace825/pip",
+      "license": "MIT",
+      "minStudioVersion": "0.5.2",
+      "name": "Pip",
+      "preview": "Previews/laplace825/pip.png",
+      "previewSha256": "1780b7bc07b8c621f30d3b17dfb561fcc773e585f4906c3a7e97a0df68647d49",
+      "sha256": "b41ba224187faf0d6d6a0b4687822add573d481ffe3ac6d605a28119b8e74b68",
+      "species": "cat",
+      "studio": {
+        "options": {
+          "ballColor": "#4D83EA",
+          "drag": "push",
+          "furColor": "#60BFA8",
+          "personality": "lazy",
+          "prop": "yarn"
+        },
+        "sample": "orange",
+        "version": "0.5.3"
+      },
+      "tags": [
+        "mint",
+        "tabby",
+        "lazy",
+        "yarn"
+      ],
+      "version": "1.0.0"
+    }
+  ],
   "schemaVersion": 1
 }
