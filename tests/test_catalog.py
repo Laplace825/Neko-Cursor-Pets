@@ -151,7 +151,7 @@ class CatalogTests(unittest.TestCase):
                 pets.github_asset(pets.source(self.item),pack,len(data))
             self.assertEqual(call.call_count,2)
 
-    def test_local_example_uses_data_only(self):
+    def local_example(self):
         # Tiny Studio source fixture. This test runs offline on Linux and needs no Studio executable.
         row = dict(self.item,id='laplace825/bean',studio={
             'version':'0.5.3','sample':'orange','options':{'drag':'follow','personality':'classic'}})
@@ -176,6 +176,10 @@ class CatalogTests(unittest.TestCase):
         first = self.root/'first.neko'
         pets.build_sample(row,first,studio)
         row,_ = pets.describe(first,row['studio'])
+        return studio, row, first
+
+    def test_local_example_uses_data_only(self):
+        studio, row, first = self.local_example()
         output = self.root/'second.neko'
         pets.fetch(row,output,studio)
         self.assertEqual(output.read_bytes(),first.read_bytes())
@@ -184,3 +188,33 @@ class CatalogTests(unittest.TestCase):
         pets.advance(row,hosted)
         with self.assertRaises(ValueError):
             pets.advance(row,dict(hosted,sha256='f'*64))
+
+    def test_newer_studio_reproduces_the_original_pack(self):
+        studio, row, first = self.local_example()
+        (studio/'VERSION').write_text('0.6.0')
+        output = self.root/'rebuilt.neko'
+        pets.fetch(row,output,studio)
+        self.assertEqual(first.read_bytes(),output.read_bytes())
+        self.assertEqual(row['studio']['version'],'0.5.3')
+
+    def test_unusable_studio_never_writes_output(self):
+        studio, row, _ = self.local_example()
+        version = studio/'VERSION'
+        output = self.root/'unverified.neko'
+        for value in [None, '0.4.99', 'latest']:
+            if value is None:
+                version.unlink()
+            else:
+                version.write_text(value)
+            with self.subTest(version=value), self.assertRaises(ValueError):
+                pets.fetch(row,output,studio)
+            self.assertFalse(output.exists())
+
+    def test_changed_sample_fails_the_original_pin(self):
+        studio, row, _ = self.local_example()
+        (studio/'VERSION').write_text('0.6.0')
+        (studio/'LICENSE').write_text('Different credits')
+        output = self.root/'unverified.neko'
+        with self.assertRaisesRegex(ValueError, r'archive SHA-256.*Studio 0\.5\.3'):
+            pets.fetch(row,output,studio)
+        self.assertFalse(output.exists())

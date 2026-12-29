@@ -54,9 +54,9 @@ The validator checks the archive hash, manifest, metadata, file list, PNGs, fram
 
 ## Local example · 本地示例
 
-[Pip](../Formula/laplace825/pip.json) is the catalog’s reference build. A `studio` field names a bundled sample, the exact authoring version and its option overrides. It takes the place of the community `url` field. The bundled validator assembles the pack locally without running the Studio build script. To audit both the sample and upstream downloads, run `python3 scripts/pets.py check --all --studio ../neko-cursor-studio`. On CI, offline fixtures exercise the build path and the catalog checks the sample’s metadata and preview only.
+[Pip](../Formula/laplace825/pip.json) is the catalog’s reference build. A `studio` field names a bundled sample, the exact authoring version and its option overrides. It takes the place of the community `url` field. The authoring version identifies the reference checkout. Another Studio checkout meeting `minStudioVersion` can supply the art if the full pack still matches the original SHA-256. The bundled validator assembles the pack locally without running the Studio build script. To audit both the sample and upstream downloads, run `python3 scripts/pets.py check --all --studio ../neko-cursor-studio`. On CI, offline fixtures exercise the build path and the catalog checks the sample’s metadata and preview only.
 
-泡芙的 `studio` 字段记录内置模型、制作版本和个性化设置。社区投稿使用固定的 `url`。CI 会检查泡芙的配方、封面，并用微型测试素材验证生成逻辑。要复现和检查正式示例包，请在本地运行上述带 `--studio` 的命令。
+泡芙的 `studio` 字段记录内置模型、制作版本和个性化设置。制作版本用于定位原始素材。其他满足 `minStudioVersion` 的 Studio 版本也可以生成示例包，生成结果仍须通过原有整包哈希及内容校验。社区投稿使用固定的 `url`。CI 会检查泡芙的配方、封面，并用微型测试素材验证生成逻辑。要复现和检查正式示例包，请在本地运行上述带 `--studio` 的命令。
 
 To move a local example to its first hosted release, attach the exact verified archive, then use `submit` with the release URL. A same-version transition is accepted only when every field other than the source stays identical.
 

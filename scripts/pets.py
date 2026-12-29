@@ -218,8 +218,12 @@ def download(item, target):
 def build_sample(item, target, studio):
     root = studio.expanduser()
     spec = item['studio']
-    check((root/'VERSION').is_file() and (root/'VERSION').read_text().strip() == spec['version'],
-          'Supply Studio ' + spec['version'] + ' with --studio PATH')
+    # The recipe records the original authoring version. A different checkout
+    # may reproduce the exact same bytes. fetch() verifies the pin before saving.
+    version_file = root/'VERSION'
+    check(version_file.is_file(), 'Supply a Studio checkout with --studio PATH')
+    check(neko.version(version_file.read_text().strip()) >= neko.version(item['minStudioVersion']),
+          'Requires Studio ' + item['minStudioVersion'] + ' or later')
     folder = target.parent / 'art'
     shutil.copytree(root/'assets/samples'/spec['sample'], folder, symlinks=True,
                     ignore=shutil.ignore_patterns('.*'))
@@ -247,10 +251,15 @@ def fetch(item, destination=None, studio=None):
     with tempfile.TemporaryDirectory(dir=destination.parent if destination else None) as tmp:
         path = Path(tmp)/'download.neko'
         if 'studio' in item:
-            build_sample(item, path, studio or ROOT.parent/'neko-cursor-studio')
+            try:
+                build_sample(item, path, studio or ROOT.parent/'neko-cursor-studio')
+                verify(item, path)
+            except (OSError, ValueError) as exc:
+                raise ValueError(f"{exc}. To reproduce this recipe, try Studio "
+                                 f"{item['studio']['version']} with --studio PATH") from exc
         else:
             download(item, path)
-        verify(item, path)
+            verify(item, path)
         if destination:
             os.link(path, destination)
     print(f"Verified · {item['id']} {item['version']} · {item['sha256']}")
