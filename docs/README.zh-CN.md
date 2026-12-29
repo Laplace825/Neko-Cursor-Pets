@@ -14,9 +14,13 @@
 | --- | --- | --- | --- |
 | [泡芙 Pip](../Formula/laplace825/pip.json) | 1.0.0 | 692 帧 · 11.1 MiB · 最低 Studio 0.5.2 | [MIT](../vendor/studio/LICENSE) |
 
+### 在宠物画廊试养
+
+在 Studio 0.6.0 目录运行 `zsh scripts/studio preview`，打开终端显示的地址。点击「宠物画廊」，搜索「Pip」，再点「试养」。两个仓库在同一目录时可选「本地」，也可切换到「GitHub」浏览在线目录。[画廊使用指南](https://github.com/Laplace825/Neko-Cursor-Studio/blob/main/docs/guidance.zh-CN.md#宠物画廊)
+
 ### 在本地试养
 
-泡芙使用 [Studio 0.5.3](https://github.com/Laplace825/Neko-Cursor-Studio/tree/61f6d7e76f65acfdab9abfb878e8e6ede9c7b3f5) 的内置素材生成。将两个仓库放在同一目录下，或将下方的 Studio 路径改成实际位置。在 Pets 仓库根目录使用 Python 3.9 或更新版本执行以下命令。
+泡芙使用 [Studio 0.5.3](https://github.com/Laplace825/Neko-Cursor-Studio/tree/61f6d7e76f65acfdab9abfb878e8e6ede9c7b3f5) 的内置素材生成。Studio 0.6.0 也能生成完全一致的角色包。若今后素材变化导致 SHA-256 不符，可使用上方链接中的原始版本复现。将两个仓库放在同一目录下，或将下方的 Studio 路径改成实际位置。在 Pets 仓库根目录使用 Python 3.9 或更新版本执行以下命令。
 
 ```sh
 python3 scripts/pets.py list

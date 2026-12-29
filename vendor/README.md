@@ -1,6 +1,6 @@
 # Studio package validator
 
-These five files come unchanged from [Neko Cursor Studio 0.5.3](https://github.com/Laplace825/Neko-Cursor-Studio/tree/61f6d7e76f65acfdab9abfb878e8e6ede9c7b3f5). They let a Linux runner validate the same files as the Mac without checking out Studio, downloading its art or using a cross-repository credential.
+These five files come unchanged from [Neko Cursor Studio 0.6.0](https://github.com/Laplace825/Neko-Cursor-Studio/tree/bdf0e89049b378334f41a9af24ee59dabd595635). They let a Linux runner validate the same files as the Mac without checking out Studio, downloading its art or using a cross-repository credential.
 
 - `scripts/neko.py` validates the archive, PNGs, motion settings and file hashes.
 - `assets/pack.json` and `VERSION` define limits and compatibility.

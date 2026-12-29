@@ -14,9 +14,13 @@ Pip likes to push a blue ball of yarn from file to file. Sometimes the nap comes
 | --- | --- | --- | --- |
 | [Pip · mint tabby](Formula/laplace825/pip.json) | 1.0.0 | 692 frames · 11.1 MiB · Studio 0.5.2+ | [MIT](vendor/studio/LICENSE) |
 
+### Try Pip in Pet Gallery
+
+From the Studio 0.6.0 folder, run `zsh scripts/studio preview` and open the printed address. Click **Pet Gallery**, search for **Pip**, then click **Try**. Choose **Local** for a sibling Pets checkout or **GitHub** for the online catalog. [Gallery guide](https://github.com/Laplace825/Neko-Cursor-Studio/blob/main/docs/guidance.md#pet-gallery)
+
 ### Try Pip offline
 
-Pip’s recipe reuses the art in [Studio 0.5.3](https://github.com/Laplace825/Neko-Cursor-Studio/tree/61f6d7e76f65acfdab9abfb878e8e6ede9c7b3f5). Put the two checkouts side by side or change the `--studio` path below. Run these commands with Python 3.9+ from the Pets folder.
+Pip’s recipe reuses the art in [Studio 0.5.3](https://github.com/Laplace825/Neko-Cursor-Studio/tree/61f6d7e76f65acfdab9abfb878e8e6ede9c7b3f5). Studio 0.6.0 reproduces the same pack. If later artwork changes, use the linked original checkout to match the pinned SHA-256. Put the two checkouts side by side or change the `--studio` path below. Run these commands with Python 3.9+ from the Pets folder.
 
 ```sh
 python3 scripts/pets.py list
